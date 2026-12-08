@@ -55,6 +55,9 @@ class Elasticsearch900AdaptivePointsWriter extends PointsWriter {
     /** Upper bound on the adaptive maxPointsInLeafNode adjustment. */
     static final int MAX_POINTS_IN_LEAF_NODE_UPPER_BOUND = 4096;
 
+    /** Maximum heap (in MB) the BKD writer may use for sorting points before spilling to disk. */
+    static final double DEFAULT_MAX_MB_SORT_IN_HEAP = Double.parseDouble(System.getProperty("es.points.max_mb_sort_in_heap", "48.0"));
+
     // File extensions and codec names must match Lucene90PointsFormat for read compatibility
     private static final String DATA_CODEC_NAME = "Lucene90PointsFormatData";
     private static final String INDEX_CODEC_NAME = "Lucene90PointsFormatIndex";
@@ -71,7 +74,7 @@ class Elasticsearch900AdaptivePointsWriter extends PointsWriter {
     private boolean finished;
 
     Elasticsearch900AdaptivePointsWriter(SegmentWriteState writeState) throws IOException {
-        this(writeState, BKDConfig.DEFAULT_MAX_POINTS_IN_LEAF_NODE, BKDWriter.DEFAULT_MAX_MB_SORT_IN_HEAP);
+        this(writeState, BKDConfig.DEFAULT_MAX_POINTS_IN_LEAF_NODE, DEFAULT_MAX_MB_SORT_IN_HEAP);
     }
 
     Elasticsearch900AdaptivePointsWriter(SegmentWriteState writeState, int maxPointsInLeafNode, double maxMBSortInHeap) throws IOException {
